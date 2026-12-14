@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101c2b"><title>Pipa 3D Brasil</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="loading"><div class="loader"></div><strong>PIPA 3D BRASIL</strong><span>Preparando o bairro...</span></div>
+<section id="mainMenu" class="screen"><div class="menu-content">
+<div class="eyebrow">SIMULADOR DE PIPA • MUNDO 3D</div><h1>PIPA <span>3D</span><br>BRASIL</h1>
+<p>O céu é o limite. Explore o bairro, equipe sua pipa e solte a linha.</p>
+<button id="playBtn" class="primary">JOGAR AGORA　➜</button>
+<div class="menu-links"><button data-panel="garage">GARAGEM</button><button data-panel="shop">LOJA</button><button data-panel="inventory">INVENTÁRIO</button><button data-panel="settings">CONFIGURAÇÕES</button></div>
+<div class="menu-foot">VERSÃO 1.1 • PROTÓTIPO JOGÁVEL</div></div></section>
+<section id="panel" class="panel hidden"><button id="closePanel" class="close">✕</button><div id="panelContent"></div></section>
+<div id="gameUI" class="hidden">
+<header class="topbar"><div class="brand">🪁 <strong>PIPA 3D <span>BRASIL</span></strong></div>
+<div class="stats"><div><small>VENTO</small><b id="windValue">12 km/h</b></div><div><small>ALTURA</small><b id="heightValue">18 m</b></div><div><small>LINHA</small><b id="lineValue">35 jardas</b></div><div><small>XP</small><b id="xpValue">0</b></div></div><button id="pauseBtn" class="pause">Ⅱ</button></header>
+<div class="left-hud"><div class="weather"><span class="weather-icon">☀</span><div><b>BAIRRO DO ALTO</b><small>DIA ENSOLARADO</small></div></div><div class="mission"><small>DESAFIO ATUAL</small><b id="equippedName">Pipa Clássica</b><span id="missionProgress">Voe e explore o bairro</span></div></div>
+<div class="right-hud"><div class="wind-meter"><span>FORÇA DO VENTO</span><div class="meter"><i id="windBar"></i></div></div><div class="coins">◈ <b id="coinsValue">250</b></div><div class="reel-counter"><small>CARRETEL</small><b id="yardCounter">000</b><span>JARDAS</span></div></div>
+<div class="bottom-hud"><div class="hint">ARRASTE A TELA PARA GIRAR A CÂMERA</div><div class="controls">
+<button id="reelOut" class="control">＋<small>SOLTAR LINHA</small></button><button id="kiteUp" class="control big">▲<small>SUBIR PIPA</small></button><button id="reelIn" class="control">－<small>RECOLHER</small></button></div>
+<div class="action-controls"><button id="duelBtn">⚡ DISPUTA ARCADE</button><button id="reuBtn">◈ DESAFIO RÉU</button><button id="firstPersonBtn">◎ 1ª PESSOA</button></div></div>
+<div id="toast"></div><div id="pauseOverlay" class="overlay hidden"><div class="pause-card"><div class="eyebrow">PAUSADO</div><h2>Respire e volte pro céu.</h2><button id="resumeBtn" class="primary">CONTINUAR</button><button id="exitBtn" class="secondary">VOLTAR AO MENU</button></div></div>
+<div id="minigame" class="overlay hidden"><div class="pause-card"><div class="eyebrow" id="miniEyebrow">MODO ARCADE</div><h2 id="miniTitle">Disputa amistosa</h2><p id="miniText">Acerte o tempo do pulso de energia para marcar pontos. Tudo é simulado e sem técnicas reais de corte.</p><div class="timing-track"><i id="timingMarker"></i><b></b></div><button id="miniAction" class="primary">ATIVAR</button><button id="miniClose" class="secondary">VOLTAR AO VOO</button></div></div>
+<div class="mobile-help">Toque nos controles para pilotar • Arraste para olhar ao redor</div></div>
+<canvas id="game"></canvas><script type="module" src="js/main.js"></script>
+</body></html>
